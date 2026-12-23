@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- 마왕님, 빚 갚으세요!(com.ymc.debtlord) 확률 공개 페이지(ko · ja · en · zh-Hant), 2026-12-23 작성.
-     근거: my_heroine lib/core/gacha.dart(확률 · 천장 · 가격) · affection.dart(R 칸 간부 25% · 선물 넷) · heroines.dart(간부 10명 등급) · arms.dart(무기 12종) · roster.dart · save.dart(확정권 · 탑 · 첫 무료 10회) · shop.dart(첫 구매 패키지), 천장 포함 값은 python 으로 정확히 셈. 코드 값이 바뀌면 이 쪽도 같이 고친다. -->
+     근거: my_heroine lib/core/gacha.dart(확률 · 천장 · 가격) · affection.dart(R 칸 간부 25% · 선물 넷) · heroines.dart(간부 10명 등급) · arms.dart(무기 12종) · roster.dart · save.dart(확정권 · 탑 · 심층 · 시련 · 주간 토벌 · 첫 무료 10회 · hatch 사역마 알 · enhRate 무기 강화) · assets/l10n(사역마 이름) · shop.dart(첫 구매 패키지), 천장 포함 값은 python 으로 정확히 셈. 코드 값이 바뀌면 이 쪽도 같이 고친다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -87,9 +87,21 @@ tr.in td:first-child{padding-left:12px}footer{padding:20px 16px 40px}}
 <p class="note">무기 종류는 등급과 따로, 12종 모두 같은 확률(각 8.33%)로 정해져요: 그림자 단검 · 피의 낫 · 마왕의 대검 · 박쥐 석궁 · 가시 덩굴 활 · 해골 부메랑 · 번개 홀 · 지옥불 구슬 · 별똥 마도서 · 저주 인형 · 독안개 향로 · 원한의 종</p>
 <h3>천장(확정)</h3><ul><li>영웅 이상이 9회 연속 안 나오면 10회째는 영웅 이상 확정이에요. 그 회에 일반 · 희귀가 나올 차례였다면 영웅으로 바뀌어요. 평균 7.05회에 1번 영웅 이상이 나와요.</li><li>마왕급이 59회 연속 안 나오면 60회째는 마왕급 확정이에요. 평균 45.28회에 1번 마왕급이 나와요.</li><li>1회 · 10회를 이어서 세고, 간부 고용과는 셈이 따로예요.</li></ul>
 </section>
-<section><h2><span class="no">03</span>확정 보상</h2>
+<section><h2><span class="no">03</span>사역마 알 깨기</h2>
+<p class="price"><span>가격</span>1번 보석 200 · 10번 보석 2000</p><p class="note">무료 알이 있으면 무료 알부터 쓰고, 모자란 만큼만 1개에 보석 200이 들어요.</p>
+<div class="tw"><table class="t2"><thead><tr><th>사역마</th><th>확률</th></tr></thead><tbody><tr><td><b class="tier">12종 각각</b><br><span class="who">자석 슬라임 · 황금 햄스터 · 꼬마 부엉이 · 솜뭉치 토끼 · 돌껍질 거북 · 눈꽃 여우 · 독 두꺼비 · 장난 유령 · 눈덩이 펭귄 · 꼬마 드래곤 · 번개 다람쥐 · 구름 고래</span></td><td><b>8.33%</b></td></tr></tbody></table></div>
+<p class="note">12종 모두 같은 확률(12분의 1)이에요. 등급도 천장도 없고, 몇 번을 깨도 확률은 그대로예요.</p>
+<h3>같은 사역마가 또 나오면</h3><p>그 사역마의 Lv 이 1 올라요.</p>
+<h3>무료 알</h3><p>주간 대용사 토벌에서 그 주 5단계를 처음 이루면 1개를 받아요.</p>
+</section>
+<section><h2><span class="no">04</span>무기 강화</h2>
+<p class="price"><span>드는 것</span>금화(강화 단계와 무기 등급마다 달라요)</p>
+<div class="tw"><table class="t2"><thead><tr><th>강화</th><th>성공 확률</th></tr></thead><tbody><tr><td>+20까지</td><td><b>100%</b></td></tr><tr><td>+21부터 +100까지: 첫 시도</td><td><b>50%</b></td></tr><tr><td>1번 실패한 뒤</td><td><b>75%</b></td></tr><tr><td>2번 이어서 실패한 뒤</td><td><b>100%</b></td></tr></tbody></table></div>
+<p class="note">실패하면 금화는 들지만 강화 단계는 내려가지 않아요. 성공하면 다음 단계는 다시 50%부터예요. +21부터는 한 단계 올리는 데 평균 1.63번 걸려요.</p>
+</section>
+<section><h2><span class="no">05</span>확정 보상</h2>
 <h3 class="first">SR 이상 확정 고용권</h3>
-<p class="label">얻는 곳</p><ul><li>용사의 탑 25층마다 1장(25 · 50 · 75 · 100층을 처음 넘을 때)</li><li>첫 구매 패키지에 1장(한 번만 살 수 있어요)</li></ul>
+<p class="label">얻는 곳</p><ul><li>용사의 탑 25층마다 1장(25 · 50 · 75 · 100층을 처음 넘을 때)</li><li>마계 심층 지하 25층 · 50층을 처음 넘을 때 1장씩</li><li>시련의 탑 10층마다 1장(처음 넘을 때)</li><li>주간 대용사 토벌 10단계마다 1장(그 주에 처음 이룰 때)</li><li>첫 구매 패키지에 1장(한 번만 살 수 있어요)</li></ul>
 <p class="label">이 고용권으로 고용할 때</p>
 <div class="tw"><table class="t2"><tbody><tr><td><b class="tier" style="color:#7A3B8F">SR</b></td><td><b>85.71%</b></td></tr><tr><td><b class="tier" style="color:#8E5F0C">SSR</b></td><td><b>14.29%</b></td></tr><tr class="in"><td>SR 간부 한 명당<br><span class="who">릴리스 · 네르 · 미미 · 실바 · 듀라</span></td><td>17.14%</td></tr><tr class="in"><td>SSR 간부 한 명당<br><span class="who">카밀라 · 이그나 · 헥세</span></td><td>4.76%</td></tr></tbody></table></div><p class="note">보통 고용의 SR 18 : SSR 3 비율 그대로예요. 선물은 나오지 않아요. 천장 셈에 들어가지 않아요.</p>
 </section>
@@ -119,9 +131,21 @@ tr.in td:first-child{padding-left:12px}footer{padding:20px 16px 40px}}
 <p class="note">武器の種類は等級とは別に、12種すべて同じ確率（各8.33%）で決まります：影の短剣 · 血の大鎌 · 魔王の大剣 · コウモリのクロスボウ · 茨の蔓弓 · ドクロブーメラン · 雷の笏 · 獄炎の珠 · 流れ星の魔導書 · 呪いの人形 · 毒霧の香炉 · 怨みの鐘</p>
 <h3>天井（確定）</h3><ul><li>エピック以上が9回続けて出なければ、10回目はエピック以上確定です。その回にノーマル・レアが出る場合はエピックに変わります。平均7.05回に1回エピック以上が出ます。</li><li>魔王級が59回続けて出なければ、60回目は魔王級確定です。平均45.28回に1回魔王級が出ます。</li><li>1回・10回を続けて数え、幹部の雇用とはカウントが別です。</li></ul>
 </section>
-<section><h2><span class="no">03</span>確定報酬</h2>
+<section><h2><span class="no">03</span>使い魔の卵をかえす</h2>
+<p class="price"><span>価格</span>1回 宝石200 · 10回 宝石2000</p><p class="note">無料の卵があれば先に使い、足りない分だけ1個につき宝石200がかかります。</p>
+<div class="tw"><table class="t2"><thead><tr><th>使い魔</th><th>確率</th></tr></thead><tbody><tr><td><b class="tier">12種それぞれ</b><br><span class="who">マグネットスライム · 黄金ハムスター · ちびフクロウ · ふわふわウサギ · 岩甲ガメ · 雪花ギツネ · 毒ガエル · いたずらオバケ · 雪だまペンギン · ちびドラゴン · 雷リス · 雲クジラ</span></td><td><b>8.33%</b></td></tr></tbody></table></div>
+<p class="note">12種すべて同じ確率（12分の1）です。等級も天井もなく、何回かえしても確率は変わりません。</p>
+<h3>同じ使い魔がまた出たら</h3><p>その使い魔のLvが1上がります。</p>
+<h3>無料の卵</h3><p>週間大勇者討伐で、その週に初めて5段階を達成すると1個もらえます。</p>
+</section>
+<section><h2><span class="no">04</span>武器の強化</h2>
+<p class="price"><span>必要なもの</span>金貨（強化段階と武器の等級によって変わります）</p>
+<div class="tw"><table class="t2"><thead><tr><th>強化</th><th>成功確率</th></tr></thead><tbody><tr><td>+20まで</td><td><b>100%</b></td></tr><tr><td>+21から+100まで：1回目</td><td><b>50%</b></td></tr><tr><td>1回失敗したあと</td><td><b>75%</b></td></tr><tr><td>2回続けて失敗したあと</td><td><b>100%</b></td></tr></tbody></table></div>
+<p class="note">失敗すると金貨は消費しますが、強化段階は下がりません。成功すると次の段階はまた50%からです。+21からは1段階上げるのに平均1.63回かかります。</p>
+</section>
+<section><h2><span class="no">05</span>確定報酬</h2>
 <h3 class="first">SR以上確定雇用券</h3>
-<p class="label">入手方法</p><ul><li>勇者の塔 25階ごとに1枚（25・50・75・100階を初めて越えたとき）</li><li>初回購入パックに1枚（購入は1回のみ）</li></ul>
+<p class="label">入手方法</p><ul><li>勇者の塔 25階ごとに1枚（25・50・75・100階を初めて越えたとき）</li><li>魔界深層 地下25階・50階を初めて越えたときに各1枚</li><li>試練の塔 10階ごとに1枚（初めて越えたとき）</li><li>週間大勇者討伐 10段階ごとに1枚（その週に初めて達成したとき）</li><li>初回購入パックに1枚（購入は1回のみ）</li></ul>
 <p class="label">この雇用券で雇用するとき</p>
 <div class="tw"><table class="t2"><tbody><tr><td><b class="tier" style="color:#7A3B8F">SR</b></td><td><b>85.71%</b></td></tr><tr><td><b class="tier" style="color:#8E5F0C">SSR</b></td><td><b>14.29%</b></td></tr><tr class="in"><td>SR幹部 1人あたり<br><span class="who">リリス · ネル · ミミ · シルヴァ · デュラ</span></td><td>17.14%</td></tr><tr class="in"><td>SSR幹部 1人あたり<br><span class="who">カミラ · イグナ · ヘクセ</span></td><td>4.76%</td></tr></tbody></table></div><p class="note">通常の雇用と同じ SR 18 : SSR 3 の比率です。贈り物は出ません。天井のカウントには入りません。</p>
 </section>
@@ -151,9 +175,21 @@ tr.in td:first-child{padding-left:12px}footer{padding:20px 16px 40px}}
 <p class="note">The weapon type is chosen separately from the grade. All 12 have equal odds (8.33% each): Shadow Dagger · Blood Scythe · Demon Lord's Greatsword · Bat Crossbow · Thornvine Bow · Skull Boomerang · Thunder Scepter · Hellfire Orb · Shooting Star Grimoire · Cursed Doll · Toxic Censer · Grudge Bell</p>
 <h3>Pity (guarantees)</h3><ul><li>If no Epic or higher appears in 9 pulls in a row, pull 10 is Epic or higher. If that pull would have been Common or Rare, it becomes Epic. On average, Epic or higher appears once every 7.05 pulls.</li><li>If no Demon Lord grade appears in 59 pulls in a row, pull 60 is Demon Lord grade. On average, it appears once every 45.28 pulls.</li><li>Single and 10 pulls share one count, separate from Hire Generals.</li></ul>
 </section>
-<section><h2><span class="no">03</span>Guaranteed rewards</h2>
+<section><h2><span class="no">03</span>Hatch Familiar Eggs</h2>
+<p class="price"><span>Price</span>1 egg 200 gems · 10 eggs 2000 gems</p><p class="note">Free eggs are used first. You pay 200 gems only for each egg you are short.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Familiar</th><th>Odds</th></tr></thead><tbody><tr><td><b class="tier">Each of the 12</b><br><span class="who">Magnet Slime · Golden Hamster · Little Owl · Fluffy Bunny · Stoneshell Turtle · Snowflake Fox · Venom Toad · Prankster Ghost · Snowball Penguin · Baby Dragon · Thunder Squirrel · Cloud Whale</span></td><td><b>8.33%</b></td></tr></tbody></table></div>
+<p class="note">All 12 have equal odds (1 in 12). There are no grades and no pity, and the odds stay the same however many eggs you hatch.</p>
+<h3>If you get the same familiar again</h3><p>That familiar gains 1 Lv.</p>
+<h3>Free eggs</h3><p>You get 1 egg the first time you reach Tier 5 each week in the Weekly Great Hero Raid.</p>
+</section>
+<section><h2><span class="no">04</span>Weapon Enhancing</h2>
+<p class="price"><span>Cost</span>Gold (depends on the enhance level and the weapon’s grade)</p>
+<div class="tw"><table class="t2"><thead><tr><th>Enhance</th><th>Success rate</th></tr></thead><tbody><tr><td>Up to +20</td><td><b>100%</b></td></tr><tr><td>+21 to +100: first try</td><td><b>50%</b></td></tr><tr><td>After 1 failure</td><td><b>75%</b></td></tr><tr><td>After 2 failures in a row</td><td><b>100%</b></td></tr></tbody></table></div>
+<p class="note">A failure uses the gold, but the enhance level never drops. After a success, the next level starts at 50% again. From +21, each level takes 1.63 tries on average.</p>
+</section>
+<section><h2><span class="no">05</span>Guaranteed rewards</h2>
 <h3 class="first">SR+ Hire Ticket</h3>
-<p class="label">Where to get it</p><ul><li>Hero Tower: 1 ticket every 25 floors (the first time you pass floors 25, 50, 75 and 100)</li><li>Starter Pack: includes 1 ticket (can be bought once)</li></ul>
+<p class="label">Where to get it</p><ul><li>Hero Tower: 1 ticket every 25 floors (the first time you pass floors 25, 50, 75 and 100)</li><li>Demon Depths: 1 ticket each the first time you pass B25 and B50</li><li>Tower of Trials: 1 ticket every 10 floors (the first time you pass them)</li><li>Weekly Great Hero Raid: 1 ticket every 10 tiers (the first time you reach them each week)</li><li>Starter Pack: includes 1 ticket (can be bought once)</li></ul>
 <p class="label">When you hire with this ticket</p>
 <div class="tw"><table class="t2"><tbody><tr><td><b class="tier" style="color:#7A3B8F">SR</b></td><td><b>85.71%</b></td></tr><tr><td><b class="tier" style="color:#8E5F0C">SSR</b></td><td><b>14.29%</b></td></tr><tr class="in"><td>Each SR general<br><span class="who">Lilith · Ner · Mimi · Silva · Dura</span></td><td>17.14%</td></tr><tr class="in"><td>Each SSR general<br><span class="who">Camilla · Igna · Hexe</span></td><td>4.76%</td></tr></tbody></table></div><p class="note">The same SR 18 : SSR 3 ratio as a normal hire. No gifts. Does not count toward pity.</p>
 </section>
@@ -183,9 +219,21 @@ tr.in td:first-child{padding-left:12px}footer{padding:20px 16px 40px}}
 <p class="note">武器種類與等級分開決定，12種機率皆相同（各8.33%）：暗影短劍 · 鮮血鐮刀 · 魔王大劍 · 蝙蝠十字弓 · 荊棘藤弓 · 骷髏迴旋鏢 · 雷霆權杖 · 地獄火珠 · 流星魔導書 · 詛咒人偶 · 毒霧香爐 · 怨念之鐘</p>
 <h3>保底</h3><ul><li>連續9次沒有出現英雄以上時，第10次必得英雄以上。該次原本若是普通或稀有，會變成英雄。平均每7.05抽出現1次英雄以上。</li><li>連續59次沒有出現魔王級時，第60次必得魔王級。平均每45.28抽出現1次魔王級。</li><li>單抽與10連連續計算，與招募幹部分開計算。</li></ul>
 </section>
-<section><h2><span class="no">03</span>保底獎勵</h2>
+<section><h2><span class="no">03</span>使魔孵蛋</h2>
+<p class="price"><span>價格</span>1次 寶石200 · 10次 寶石2000</p><p class="note">有免費蛋時會先使用免費蛋，不足的部分每顆花費寶石200。</p>
+<div class="tw"><table class="t2"><thead><tr><th>使魔</th><th>機率</th></tr></thead><tbody><tr><td><b class="tier">12種各自</b><br><span class="who">磁鐵史萊姆 · 黃金倉鼠 · 小貓頭鷹 · 毛球兔 · 石殼龜 · 雪花狐 · 毒蟾蜍 · 搗蛋幽靈 · 雪球企鵝 · 小飛龍 · 閃電松鼠 · 雲朵鯨</span></td><td><b>8.33%</b></td></tr></tbody></table></div>
+<p class="note">12種機率皆相同（12分之1）。沒有等級也沒有保底，無論孵幾次機率都不變。</p>
+<h3>重複獲得同一使魔時</h3><p>該使魔的Lv提升1。</p>
+<h3>免費蛋</h3><p>每週首次在每週大勇者討伐達成5階段時，可獲得1顆。</p>
+</section>
+<section><h2><span class="no">04</span>武器強化</h2>
+<p class="price"><span>花費</span>金幣（依強化階段與武器等級而不同）</p>
+<div class="tw"><table class="t2"><thead><tr><th>強化</th><th>成功率</th></tr></thead><tbody><tr><td>+20以下</td><td><b>100%</b></td></tr><tr><td>+21至+100：第一次嘗試</td><td><b>50%</b></td></tr><tr><td>失敗1次後</td><td><b>75%</b></td></tr><tr><td>連續失敗2次後</td><td><b>100%</b></td></tr></tbody></table></div>
+<p class="note">失敗時會消耗金幣，但強化階段不會下降。成功後，下一階段重新從50%開始。+21起，每提升1階段平均需要1.63次。</p>
+</section>
+<section><h2><span class="no">05</span>保底獎勵</h2>
 <h3 class="first">SR以上保底招募券</h3>
-<p class="label">取得方式</p><ul><li>勇者之塔每25層1張（第一次通過25、50、75、100層時）</li><li>首購禮包內含1張（限購1次）</li></ul>
+<p class="label">取得方式</p><ul><li>勇者之塔每25層1張（第一次通過25、50、75、100層時）</li><li>第一次通過魔界深層地下25層、50層時各1張</li><li>試煉之塔每10層1張（第一次通過時）</li><li>每週大勇者討伐每10階段1張（當週首次達成時）</li><li>首購禮包內含1張（限購1次）</li></ul>
 <p class="label">使用此招募券招募時</p>
 <div class="tw"><table class="t2"><tbody><tr><td><b class="tier" style="color:#7A3B8F">SR</b></td><td><b>85.71%</b></td></tr><tr><td><b class="tier" style="color:#8E5F0C">SSR</b></td><td><b>14.29%</b></td></tr><tr class="in"><td>每名SR幹部<br><span class="who">莉莉絲 · 妮爾 · 咪咪 · 希爾瓦 · 杜菈</span></td><td>17.14%</td></tr><tr class="in"><td>每名SSR幹部<br><span class="who">卡蜜拉 · 伊格娜 · 赫賽</span></td><td>4.76%</td></tr></tbody></table></div><p class="note">與一般招募相同的 SR 18 : SSR 3 比例。不會出現禮物。不計入保底次數。</p>
 </section>

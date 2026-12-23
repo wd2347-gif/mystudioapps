@@ -135,7 +135,7 @@
 <p>이 정보는 이름 · 연락처와 잇지 않고 광고에 쓰지 않습니다. 오류 기록은 90일, 이용 통계는 최대 14개월 보관합니다.</p>
 
 <h3>클라우드 백업 · 기기 옮기기: Firebase Authentication · Cloud Firestore</h3>
-<p>기기를 바꿔도 이어서 할 수 있게 하고 게임 저장의 예비 사본을 두려고, 앱은 켤 때 Firebase Authentication(Google LLC)으로 <b>익명 사용자 ID</b>를 자동으로 만듭니다(이름 · 이메일 · 전화번호를 묻지 않고, 로그인할 계정도 없습니다). 앱을 내려 둘 때 게임 저장의 사본과 올린 시각, 깬 판 수를 그 ID 아래 Cloud Firestore(Google 의 서버)에 올립니다. <b>기기 옮기기</b>는 고를 때만 씁니다(선택). 고르면 앱이 10자리 옮기기 코드를 보여 주고, 그 코드 아래 게임 저장의 사본을 최대 7일 둡니다. 새 기기에서 코드를 넣어 받으면 그 사본은 바로 지워지고, 7일이 지나면 쓸 수 없습니다. 코드는 다른 사람에게 알려 주지 마세요. 백업된 사본을 앱이 스스로 불러오지는 않으므로, 앱을 지우거나 기기를 바꾸기 전에 코드를 만들어 두세요. 클라우드 백업을 지우려면 문의해 주세요(6장).</p>
+<p>기기를 바꿔도 이어서 할 수 있게 하고 게임 저장의 예비 사본을 두려고, 앱은 켤 때 Firebase Authentication(Google LLC)으로 <b>익명 사용자 ID</b>를 자동으로 만듭니다(이름 · 이메일 · 전화번호를 묻지 않고, 로그인할 계정도 없습니다). 앱을 내려 둘 때 게임 저장의 사본과 올린 시각, 깬 판 수를 그 ID 아래 Cloud Firestore(Google 의 서버)에 올립니다. <b>기기 옮기기</b>는 고를 때만 씁니다(선택). 고르면 앱이 10자리 옮기기 코드를 보여 주고, 그 코드 아래 게임 저장의 사본을 둡니다. 코드는 7일 동안만 쓸 수 있습니다. 새 기기에서 코드를 넣어 받으면 그 사본은 바로 지워지고, 새 코드를 만들거나 7일이 지난 뒤 앱을 켜면 앱이 전 사본을 지웁니다. 코드를 만든 기기에서 앱을 다시 켜지 않으면 사본이 서버에 남을 수 있습니다. 코드는 다른 사람에게 알려 주지 마세요. 첫 스테이지를 깨기 전의 새 저장으로 앱을 켰을 때 같은 익명 ID 의 백업이 있으면, 앱이 이어 할지 묻고 고른 경우에만 불러옵니다. 앱을 다시 설치하거나 기기를 바꾸면 익명 ID 가 새로 만들어져 백업을 찾지 못할 수 있으므로, 그 전에 코드를 만들어 두세요. 클라우드 백업을 지우려면 문의해 주세요(6장).</p>
 
 <h3>순위표: 무한 토벌 · 용사의 탑</h3>
 <p>순위표를 위해 앱은 같은 익명 사용자 ID 로 무한 토벌 · 용사의 탑 기록과 <b>별명 번호</b>를 Firebase(Google LLC)에 올립니다. 별명은 앱이 번호로 지어 주는 이름이라 직접 적는 글은 없습니다. 별명과 기록은 <b>순위표에서 다른 이용자에게 보입니다</b>. 순위 기록을 지우려면 순위표에 보이는 내 별명을 적어 문의해 주세요(6장).</p>
@@ -153,13 +153,13 @@
   <li>광고를 보고 누른 기록, 광고 SDK 의 진단 정보</li>
   <li>기기 광고 식별자: 아이폰 IDFA 는 <b>추적을 허용한 경우에만</b>, 안드로이드는 광고 ID</li>
 </ul>
-<p><b>아이폰 추적 허용</b>: 첫 판을 마치고 성으로 돌아왔을 때 추적 허용 창(App Tracking Transparency)이 한 번 뜹니다. 허용한 경우에만 IDFA 가 광고 회사로 가고 맞춤 광고가 나옵니다. 허용하기 전이나 허용하지 않으면 맞춤이 아닌 광고가 나오고, 게임은 그대로 할 수 있습니다. 설정 › 개인정보 보호 및 보안 › 추적에서 언제든 바꿀 수 있습니다. 안드로이드는 설정 › Google › 광고에서 광고 ID 를 지우거나 재설정할 수 있습니다.</p>
+<p><b>아이폰 추적 허용</b>: 첫 판을 마치고 성으로 돌아왔을 때 추적 허용 창(App Tracking Transparency)이 한 번 뜹니다. 허용한 경우에만 IDFA 가 광고 회사로 가고 맞춤 광고가 나옵니다. 허용하기 전이나 허용하지 않으면 맞춤이 아닌 광고가 나오고, 게임은 그대로 할 수 있습니다. 기기의 지역 설정이 유럽 경제 지역 · 영국 · 스위스이면 앱이 Unity LevelPlay 에 맞춤 광고 동의 '안 함'을 전달합니다. 설정 › 개인정보 보호 및 보안 › 추적에서 언제든 바꿀 수 있습니다. 안드로이드는 설정 › Google › 광고에서 광고 ID 를 지우거나 재설정할 수 있습니다.</p>
 
 <h2>3. 보관 기간</h2>
 <ul>
   <li>기기 안의 정보 · 알림 예약: 앱을 지울 때까지</li>
   <li>클라우드 백업(Firebase): 삭제를 요청할 때까지, 또는 서비스를 마칠 때까지</li>
-  <li>기기 옮기기 코드와 사본(Firebase): 새 기기에서 받을 때 바로 지움, 받지 않으면 최대 7일</li>
+  <li>기기 옮기기 코드와 사본(Firebase): 코드는 7일 동안만 쓸 수 있음. 새 기기에서 받을 때, 새 코드를 만들 때, 7일이 지난 뒤 앱을 켤 때 지움(앱을 다시 켜지 않으면 서버에 남을 수 있으며, 요청하면 지움)</li>
   <li>순위표(Firebase): 순위표를 운영하는 동안, 또는 삭제를 요청할 때까지</li>
   <li>Firebase Crashlytics: 90일, Google Analytics: 최대 14개월</li>
   <li>RevenueCat: 구매 기록 확인에 필요한 동안, 또는 삭제를 요청할 때까지</li>
@@ -222,7 +222,7 @@
 <p>これらの情報は氏名・連絡先と結び付けず、広告には使いません。エラーの記録は90日、利用統計は最長14か月保存します。</p>
 
 <h3>クラウドバックアップ・機種変更: Firebase Authentication・Cloud Firestore</h3>
-<p>機種変更のあとも続きから遊べるようにし、セーブデータの予備のコピーを置くために、本アプリは起動時に Firebase Authentication(Google LLC)で<b>匿名ユーザー ID</b>を自動で作ります(氏名・メールアドレス・電話番号はお聞きせず、ログインするアカウントもありません)。アプリを閉じるときに、セーブデータのコピーと送った時刻、クリアしたステージ数をその ID のもとで Cloud Firestore(Google のサーバー)に保存します。<b>機種変更</b>は選んだときだけ使います(任意)。選ぶと本アプリが10桁の引き継ぎコードを表示し、そのコードのもとでセーブデータのコピーを最長7日間置きます。新しい端末でコードを入力して受け取るとそのコピーはすぐに消え、7日を過ぎると使えなくなります。コードは他の人に教えないでください。バックアップのコピーをアプリが自動で読み込むことはないため、アプリの削除や機種変更の前にコードを作っておいてください。クラウドバックアップを消したい場合はお問い合わせください(第6章)。</p>
+<p>機種変更のあとも続きから遊べるようにし、セーブデータの予備のコピーを置くために、本アプリは起動時に Firebase Authentication(Google LLC)で<b>匿名ユーザー ID</b>を自動で作ります(氏名・メールアドレス・電話番号はお聞きせず、ログインするアカウントもありません)。アプリを閉じるときに、セーブデータのコピーと送った時刻、クリアしたステージ数をその ID のもとで Cloud Firestore(Google のサーバー)に保存します。<b>機種変更</b>は選んだときだけ使います(任意)。選ぶと本アプリが10桁の引き継ぎコードを表示し、そのコードのもとでセーブデータのコピーを置きます。コードが使えるのは7日間だけです。新しい端末でコードを入力して受け取るとそのコピーはすぐに消え、新しいコードを作ったとき、または7日を過ぎてからアプリを開いたときに、本アプリが前のコピーを削除します。コードを作った端末でアプリを再び開かない場合、コピーがサーバーに残ることがあります。コードは他の人に教えないでください。最初のステージをクリアする前の新しいセーブデータでアプリを開いたとき、同じ匿名 ID のバックアップがあれば、続きから遊ぶかどうかをお聞きし、選んだ場合にのみ読み込みます。再インストールや機種変更をすると匿名 ID が新しく作られ、バックアップが見つからないことがあるため、その前にコードを作っておいてください。クラウドバックアップを消したい場合はお問い合わせください(第6章)。</p>
 
 <h3>ランキング: 無限討伐・勇者の塔</h3>
 <p>ランキングのため、本アプリは同じ匿名ユーザー ID で無限討伐・勇者の塔の記録と<b>ニックネーム番号</b>を Firebase(Google LLC)に送ります。ニックネームは本アプリが番号から自動で付ける名前で、ご自身で入力する文字はありません。ニックネームと記録は<b>ランキングで他の利用者に表示されます</b>。ランキングの記録を消したい場合は、ランキングに表示されるご自身のニックネームを添えてお問い合わせください(第6章)。</p>
@@ -240,13 +240,13 @@
   <li>広告の表示・タップの記録、広告 SDK の診断情報</li>
   <li>端末の広告識別子: iPhone の IDFA は<b>トラッキングを許可した場合のみ</b>、Android は広告 ID</li>
 </ul>
-<p><b>iPhone のトラッキング許可</b>: 最初のプレイを終えて城に戻ったときに、トラッキング許可のダイアログ(App Tracking Transparency)が一度表示されます。許可した場合にのみ IDFA が広告会社に送られ、パーソナライズ広告が表示されます。許可する前や許可しない場合はパーソナライズされていない広告が表示され、ゲームはそのまま遊べます。設定 › プライバシーとセキュリティ › トラッキング からいつでも変更できます。Android は 設定 › Google › 広告 から広告 ID を削除・リセットできます。</p>
+<p><b>iPhone のトラッキング許可</b>: 最初のプレイを終えて城に戻ったときに、トラッキング許可のダイアログ(App Tracking Transparency)が一度表示されます。許可した場合にのみ IDFA が広告会社に送られ、パーソナライズ広告が表示されます。許可する前や許可しない場合はパーソナライズされていない広告が表示され、ゲームはそのまま遊べます。端末の地域設定が欧州経済領域・英国・スイスの場合、本アプリは Unity LevelPlay にパーソナライズ広告へ「同意しない」と伝えます。設定 › プライバシーとセキュリティ › トラッキング からいつでも変更できます。Android は 設定 › Google › 広告 から広告 ID を削除・リセットできます。</p>
 
 <h2>3. 保存期間</h2>
 <ul>
   <li>端末内の情報・予約通知: 本アプリを削除するまで</li>
   <li>クラウドバックアップ(Firebase): 削除を依頼されるまで、またはサービスを終了するまで</li>
-  <li>引き継ぎコードとコピー(Firebase): 新しい端末で受け取るとすぐに削除、受け取らない場合は最長7日間</li>
+  <li>引き継ぎコードとコピー(Firebase): コードが使えるのは7日間だけ。新しい端末で受け取ったとき、新しいコードを作ったとき、7日を過ぎてからアプリを開いたときに削除(アプリを再び開かない場合はサーバーに残ることがあり、ご依頼があれば削除します)</li>
   <li>ランキング(Firebase): ランキングを運営している間、または削除を依頼されるまで</li>
   <li>Firebase Crashlytics: 90日、Google Analytics: 最長14か月</li>
   <li>RevenueCat: 購入記録の確認に必要な間、または削除を依頼されるまで</li>
@@ -309,7 +309,7 @@
 <p>We do not link this data to names or contact details and do not use it for advertising. Crash logs are kept for 90 days and usage statistics for up to 14 months.</p>
 
 <h3>Cloud backup and moving devices: Firebase Authentication, Cloud Firestore</h3>
-<p>So you can keep playing after changing devices, and to keep a spare copy of your save data, the App automatically creates an <b>anonymous user ID</b> with Firebase Authentication (Google LLC) when it starts. It does not ask for your name, email address or phone number, and there is no account to sign in to. When you leave the App, it uploads a copy of your save data, the upload time and the number of stages cleared under that ID to Cloud Firestore (Google's servers). <b>Moving devices</b> is used only when you choose it (optional). The App then shows a 10 character transfer code and keeps a copy of your save data under that code for up to 7 days. When you enter the code on the new device, the copy is deleted right away, and after 7 days the code no longer works. Please do not share your code with anyone. The App does not load the backup copy by itself, so create a code before you delete the App or change devices. To delete your cloud backup, contact us (section 6).</p>
+<p>So you can keep playing after changing devices, and to keep a spare copy of your save data, the App automatically creates an <b>anonymous user ID</b> with Firebase Authentication (Google LLC) when it starts. It does not ask for your name, email address or phone number, and there is no account to sign in to. When you leave the App, it uploads a copy of your save data, the upload time and the number of stages cleared under that ID to Cloud Firestore (Google's servers). <b>Moving devices</b> is used only when you choose it (optional). The App then shows a 10 character transfer code and keeps a copy of your save data under that code. The code works for 7 days only. When you enter the code on the new device, the copy is deleted right away. The App also deletes the earlier copy when you create a new code, or when you open the App after the 7 days have passed. If you do not open the App again on the device that created the code, the copy may remain on the server. Please do not share your code with anyone. If you open the App with a new save (before clearing the first stage) and a backup exists under the same anonymous ID, the App asks whether to continue from it and loads it only if you agree. Reinstalling the App or changing devices may create a new anonymous ID, in which case the backup cannot be found, so create a code first. To delete your cloud backup, contact us (section 6).</p>
 
 <h3>Leaderboards: Endless Raid, Hero Tower</h3>
 <p>For the leaderboards, the App sends your Endless Raid and Hero Tower records and a <b>nickname number</b> to Firebase (Google LLC) under the same anonymous user ID. Your nickname is made by the App from that number, so there is no text you type in. Your nickname and records <b>are visible to other players on the leaderboards</b>. To delete your leaderboard records, contact us with the nickname shown for you on the leaderboards (section 6).</p>
@@ -327,13 +327,13 @@
   <li>Ad views and taps, and diagnostic data from the ad SDK</li>
   <li>The device advertising identifier: IDFA on iPhone <b>only if you allow tracking</b>, and the advertising ID on Android</li>
 </ul>
-<p><b>Tracking permission on iPhone</b>: when you return to the castle after your first match, the App shows the tracking permission prompt (App Tracking Transparency) once. Only if you allow it is the IDFA sent to ad companies and personalized ads shown. Before you choose, or if you do not allow it, you see non-personalized ads and the game works as usual. You can change this at any time in Settings › Privacy &amp; Security › Tracking. On Android you can delete or reset your advertising ID in Settings › Google › Ads.</p>
+<p><b>Tracking permission on iPhone</b>: when you return to the castle after your first match, the App shows the tracking permission prompt (App Tracking Transparency) once. Only if you allow it is the IDFA sent to ad companies and personalized ads shown. Before you choose, or if you do not allow it, you see non-personalized ads and the game works as usual. If your device region is set to the European Economic Area, the United Kingdom or Switzerland, the App tells Unity LevelPlay that you do not consent to personalized ads. You can change this at any time in Settings › Privacy &amp; Security › Tracking. On Android you can delete or reset your advertising ID in Settings › Google › Ads.</p>
 
 <h2>3. How long data is kept</h2>
 <ul>
   <li>Data on your device and scheduled notifications: until you delete the App</li>
   <li>Cloud backup (Firebase): until you ask us to delete it, or until the service ends</li>
-  <li>Transfer code and copy (Firebase): deleted as soon as it is received on the new device, otherwise kept for up to 7 days</li>
+  <li>Transfer code and copy (Firebase): the code works for 7 days only. Deleted when it is received on the new device, when you create a new code, or when you open the App after the 7 days have passed (if you do not open the App again it may remain on the server, and we delete it on request)</li>
   <li>Leaderboards (Firebase): while the leaderboards run, or until you ask us to delete them</li>
   <li>Firebase Crashlytics: 90 days; Google Analytics: up to 14 months</li>
   <li>RevenueCat: as long as needed to check purchases, or until you ask us to delete it</li>
@@ -362,9 +362,9 @@
 <p>If this policy changes, we will update this page and the effective date above. If the data the App sends or who receives it changes, we will update this policy first.</p>
 </article>
 <article class="sheet" data-lang="zh-Hant" lang="zh-Hant">
-<div class="title"><span class="stamp" aria-hidden="true">債</span><div><p class="kicker">魔王快還債</p><h1>隱私權政策</h1></div></div>
-<p class="meta">生效日 2026年12月23日 · App：魔王快還債 · 營運者：MyStudio · 聯絡 <a href="mailto:support@mystudioapps.com">support@mystudioapps.com</a></p>
-<p>「魔王快還債」（以下稱「本 App」）是 MyStudio 製作的 iPhone、Android 遊戲。本 App <b>不需註冊</b>即可遊玩，不會詢問你的姓名、電子郵件或電話號碼。遊戲存檔保存在裝置上，並將副本備份到雲端（第 1、2 章）；為了錯誤回報與使用統計、雲端備份、更換裝置與排行榜、確認購買紀錄以及獎勵廣告，下列公司會收到部分資訊（第 2 章）。</p>
+<div class="title"><span class="stamp" aria-hidden="true">債</span><div><p class="kicker">魔王大人，快還債！</p><h1>隱私權政策</h1></div></div>
+<p class="meta">生效日 2026年12月23日 · App：魔王大人，快還債！ · 營運者：MyStudio · 聯絡 <a href="mailto:support@mystudioapps.com">support@mystudioapps.com</a></p>
+<p>「魔王大人，快還債！」（以下稱「本 App」）是 MyStudio 製作的 iPhone、Android 遊戲。本 App <b>不需註冊</b>即可遊玩，不會詢問你的姓名、電子郵件或電話號碼。遊戲存檔保存在裝置上，並將副本備份到雲端（第 1、2 章）；為了錯誤回報與使用統計、雲端備份、更換裝置與排行榜、確認購買紀錄以及獎勵廣告，下列公司會收到部分資訊（第 2 章）。</p>
 
 <h2>1. 保存在裝置上的資訊</h2>
 <ul>
@@ -396,7 +396,7 @@
 <p>這些資訊不會與姓名、聯絡方式連結，也不會用於廣告。錯誤紀錄保存 90 天，使用統計最多保存 14 個月。</p>
 
 <h3>雲端備份與更換裝置：Firebase Authentication、Cloud Firestore</h3>
-<p>為了讓你在更換裝置後也能接著玩，並保留遊戲存檔的備用副本，本 App 會在啟動時透過 Firebase Authentication（Google LLC）自動產生<b>匿名使用者 ID</b>（不會詢問姓名、電子郵件或電話號碼，也沒有需要登入的帳號）。離開 App 時，本 App 會在該 ID 之下將遊戲存檔的副本、上傳時間與已通關的關卡數上傳到 Cloud Firestore（Google 的伺服器）。<b>更換裝置</b>只在你選擇時使用（選擇性）。選擇後，本 App 會顯示 10 位數的移轉代碼，並在該代碼之下保存遊戲存檔的副本最多 7 天。在新裝置輸入代碼領取後，該副本會立即刪除；超過 7 天代碼即無法使用。請勿將代碼告訴他人。本 App 不會自動載入備份副本，請在刪除本 App 或更換裝置前先建立代碼。如需刪除雲端備份，請與我們聯絡（第 6 章）。</p>
+<p>為了讓你在更換裝置後也能接著玩，並保留遊戲存檔的備用副本，本 App 會在啟動時透過 Firebase Authentication（Google LLC）自動產生<b>匿名使用者 ID</b>（不會詢問姓名、電子郵件或電話號碼，也沒有需要登入的帳號）。離開 App 時，本 App 會在該 ID 之下將遊戲存檔的副本、上傳時間與已通關的關卡數上傳到 Cloud Firestore（Google 的伺服器）。<b>更換裝置</b>只在你選擇時使用（選擇性）。選擇後，本 App 會顯示 10 位數的移轉代碼，並在該代碼之下保存遊戲存檔的副本。代碼僅在 7 天內有效。在新裝置輸入代碼領取後，該副本會立即刪除；當你建立新代碼，或在超過 7 天後開啟 App 時，本 App 會刪除先前的副本。若建立代碼的裝置不再開啟 App，副本可能會留在伺服器上。請勿將代碼告訴他人。以新存檔（尚未通過第一關）開啟 App 時，若同一匿名 ID 有備份，本 App 會詢問是否接著玩，並只在你同意時載入。重新安裝或更換裝置可能會產生新的匿名 ID 而找不到備份，請事先建立代碼。如需刪除雲端備份，請與我們聯絡（第 6 章）。</p>
 
 <h3>排行榜：無盡討伐、勇者之塔</h3>
 <p>為了排行榜，本 App 會以同一個匿名使用者 ID，將無盡討伐與勇者之塔的紀錄及<b>暱稱編號</b>傳送到 Firebase（Google LLC）。暱稱是本 App 依編號自動取的名稱，沒有你自行輸入的文字。暱稱與紀錄<b>會在排行榜上顯示給其他玩家</b>。如需刪除排行榜紀錄，請附上排行榜上顯示的你的暱稱與我們聯絡（第 6 章）。</p>
@@ -414,7 +414,7 @@
   <li>廣告觀看與點擊紀錄，廣告 SDK 的診斷資訊</li>
   <li>裝置的廣告識別碼：iPhone 的 IDFA <b>僅在你允許追蹤時</b>，Android 為廣告 ID</li>
 </ul>
-<p><b>iPhone 的追蹤許可</b>：打完第一場並回到城堡時，會出現一次追蹤許可視窗（App Tracking Transparency）。只有在你允許時，IDFA 才會傳給廣告公司並顯示個人化廣告。在你選擇之前或不允許時，會顯示非個人化廣告，遊戲照常進行。你可以隨時在「設定 › 隱私權與安全性 › 追蹤」中變更。Android 可在「設定 › Google › 廣告」刪除或重設廣告 ID。</p>
+<p><b>iPhone 的追蹤許可</b>：打完第一場並回到城堡時，會出現一次追蹤許可視窗（App Tracking Transparency）。只有在你允許時，IDFA 才會傳給廣告公司並顯示個人化廣告。在你選擇之前或不允許時，會顯示非個人化廣告，遊戲照常進行。若裝置的地區設定為歐洲經濟區、英國或瑞士，本 App 會告知 Unity LevelPlay 你不同意個人化廣告。你可以隨時在「設定 › 隱私權與安全性 › 追蹤」中變更。Android 可在「設定 › Google › 廣告」刪除或重設廣告 ID。</p>
 
 <h2>3. 保存期間</h2>
 <ul>
@@ -460,7 +460,7 @@
 </footer>
 <script>
 const LANGS = ['ko', 'ja', 'en', 'zh-Hant'];
-const NAMES = { ko: '마왕님, 빚 갚으세요!', ja: '魔王様、借金返して！', en: 'Pay Up, Demon Lord!', 'zh-Hant': '魔王快還債' };
+const NAMES = { ko: '마왕님, 빚 갚으세요!', ja: '魔王様、借金返して！', en: 'Pay Up, Demon Lord!', 'zh-Hant': '魔王大人，快還債！' };
 const TITLES = { ko: '개인정보처리방침', ja: 'プライバシーポリシー', en: 'Privacy Policy', 'zh-Hant': '隱私權政策' };
 // zh-TW · zh-HK · zh-Hant · 그 밖의 zh 는 모두 zh-Hant, 없는 언어는 null
 function norm(x) {

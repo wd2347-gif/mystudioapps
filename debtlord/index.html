@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
+<title>마왕님, 빚 갚으세요!: MyStudio</title>
+<meta name="description" content="빚더미 마왕성을 되살리는 코믹 로그라이크: 마왕님, 빚 갚으세요!">
+<link rel="canonical" href="https://mystudioapps.com/debtlord/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyStudio">
+<meta property="og:title" content="마왕님, 빚 갚으세요! · Pay Up, Demon Lord!">
+<meta property="og:description" content="빚더미 마왕성을 되살리는 코믹 로그라이크">
+<meta property="og:url" content="https://mystudioapps.com/debtlord/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- 마왕님, 빚 갚으세요! 소개(2026-12-23, 출시 전이라 스토어 단추 대신 '출시 준비 중'). 근거: my_heroine docs/store/listing.md · docs/plan.md · lib/core(heroines · arms) · tool/l10n/mh_tr.json.
+     4개 언어(ko · ja · en · zh-Hant), data-lang 묶음으로 바꿈. 디자인은 빚 독촉장 · 차용증 느낌의 밝은 양피지(오리와 다르게, 4.3). 앱 아이콘이 아직 없어 인주 도장 배지로 대신하고 favicon · og:image 는 넣지 않음.
+     문구 규칙: 가격 · 확률 · 개수 이야기 쓰지 않기, 줄표 대신 쌍점, 등장인물은 모두 성인. -->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F6EEDF; --surface: #FFF9EE; --line: #E2D3B8; --ink: #2A1A1F; --ink-soft: #6E5A55;
+    --accent: #B3263E; --gold: #A8781A; --wash: rgba(179, 38, 62, .08);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.7; min-height: 100vh; overflow-wrap: anywhere;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(168, 120, 26, .07) 31px 32px),
+      radial-gradient(120% 70% at 50% 0%, #FBF5EA 0%, var(--bg) 70%) fixed, var(--bg);
+    font-family: "Pretendard", "Hiragino Sans", "PingFang TC", "Noto Sans JP", sans-serif;
+  }
+  .js [data-lang]:not(.on) { display: none !important; }
+  html:not(.js) [data-lang]:not([data-lang="ko"]) { display: none !important; }
+  a { color: var(--accent); }
+  header { max-width: 820px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { font-weight: 800; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .brand span { color: var(--accent); }
+  .lang { position: relative; }
+  .lang select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 32px 7px 12px; cursor: pointer; }
+  .lang::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -5px;
+    border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); pointer-events: none; }
+  main { max-width: 820px; margin: 0 auto; padding: 8px 20px 64px; }
+
+  /* 히어로: 차용증 한 장 */
+  .notice { position: relative; margin-top: 16px; padding: 40px 28px 32px; text-align: center; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 1px 0 #fff inset, 0 14px 34px rgba(110, 90, 85, .12); }
+  .notice::before { content: ""; position: absolute; inset: 8px; border: 1px dashed var(--line); border-radius: 3px; pointer-events: none; }
+  .stamp { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; height: 84px; padding: 0 12px;
+    border: 4px solid var(--accent); border-radius: 18px; color: var(--accent); font-weight: 900; font-size: 40px; line-height: 1;
+    letter-spacing: .02em; transform: rotate(-8deg); background: var(--wash);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px rgba(179, 38, 62, .35); }
+  .stamp.latin { font-size: 30px; }
+  .kicker { margin: 22px 0 0; color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { margin: 6px 0 6px; font-size: 34px; font-weight: 900; letter-spacing: -.01em; text-wrap: balance; }
+  .sub { margin: 0; color: var(--ink-soft); font-size: 15px; font-weight: 700; }
+  .tagline { margin: 22px 0 10px; font-size: 21px; font-weight: 800; color: var(--accent); text-wrap: balance; }
+  .desc { margin: 0 auto; max-width: 560px; font-size: 16px; }
+  .soon { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 9px 18px; border-radius: 6px;
+    border: 2px solid var(--accent); color: var(--accent); background: var(--wash); font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+  .soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  /* 특징: 청구 항목 */
+  h2 { margin: 40px 0 12px; font-size: 15px; font-weight: 800; color: var(--gold); letter-spacing: .08em; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .feature { position: relative; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 4px; padding: 18px 18px 18px 20px; }
+  .feature .no { font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: .1em; }
+  .feature h3 { margin: 4px 0 6px; font-size: 16.5px; }
+  .feature p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+  .note { margin: 26px 0 0; padding: 14px 16px; border-top: 1px dashed var(--line); text-align: center; color: var(--ink-soft); font-size: 14px; }
+  .note p { margin: 2px 0; }
+
+  footer { max-width: 820px; margin: 0 auto; padding: 22px 20px 44px; border-top: 1px solid var(--line); text-align: center;
+    font-size: 14px; color: var(--ink-soft); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; }
+  footer nav a { color: var(--ink-soft); text-decoration: none; }
+  footer nav a:hover, footer nav a:focus-visible { color: var(--accent); }
+  footer nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+  footer .copy { margin: 12px 0 0; font-size: 13px; }
+  footer .copy a { color: var(--ink-soft); }
+  @media (max-width: 600px) {
+    .features { grid-template-columns: 1fr; }
+    .notice { padding: 34px 18px 26px; }
+    h1 { font-size: 28px; }
+    .tagline { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">My<span>Studio</span></a>
+  <label class="lang"><select id="lang" aria-label="Language">
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="en" lang="en">English</option>
+    <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+  </select></label>
+</header>
+<main>
+
+<section data-lang="ko" lang="ko">
+  <div class="notice">
+    <span class="stamp" aria-hidden="true">빚</span>
+    <p class="kicker">MyStudio</p>
+    <h1>마왕님, 빚 갚으세요!</h1>
+    <p class="sub">빚더미 마왕성을 되살리는 코믹 로그라이크</p>
+    <p class="tagline">이기고, 벌고, 고치고: 마왕성 빚 갚기</p>
+    <p class="desc">용사 토벌대에 털린 마왕성에 남은 건 빚 독촉장뿐이에요. 마족 간부들을 불러 모아 몰려오는 토벌대를 막고, 번 금화로 빚을 갚으며 성을 다시 세워요.</p>
+    <span class="soon">출시 준비 중</span>
+  </div>
+  <h2>이런 게임이에요</h2>
+  <ul class="features">
+    <li class="feature"><span class="no">01</span><h3>간부 셋이 번갈아 싸워요</h3><p>셋이 함께 나가고 앞에서는 한 명이 싸워요. 피하고 쏘며 버티는 서바이버식 전투에서 언제든 교대할 수 있고, 들어오는 간부는 등장기를 쓰고 뒤에 있는 둘은 응원으로 힘을 보태요.</p></li>
+    <li class="feature"><span class="no">02</span><h3>함께 데려가면 더 세져요</h3><p>첫 칸에 둔 간부의 리더 효과는 파티 모두에게 걸려요. 같은 태그끼리 모으면 시너지가 켜지고, 인연이 있는 둘이 함께 나가면 교대하는 순간 합동기가 나가요.</p></li>
+    <li class="feature"><span class="no">03</span><h3>무기 네 칸</h3><p>검 · 활 · 마법 · 저주 무기를 골라 네 칸에 끼워요. 누가 나와 있어도 함께 쓰고, 나와 있는 간부의 특기와 무기 계열이 맞으면 더 힘이 나요.</p></li>
+    <li class="feature"><span class="no">04</span><h3>무너진 방을 고쳐요</h3><p>왕좌의 방 · 무기고 · 응접실 · 훈련장 · 금고 · 소환진을 금화로 고쳐 다시 세워요. 금고에는 쉬는 동안에도 금화가 쌓여요.</p></li>
+  </ul>
+  <div class="note">
+    <p>회원 가입 없이 바로 시작하고, 언어는 기기 설정을 따르며 게임 안에서도 바꿀 수 있어요.</p>
+    <p>등장인물은 모두 성인이에요.</p>
+  </div>
+</section>
+
+<section data-lang="ja" lang="ja">
+  <div class="notice">
+    <span class="stamp" aria-hidden="true">借</span>
+    <p class="kicker">MyStudio</p>
+    <h1>魔王様、借金返して！</h1>
+    <p class="sub">借金まみれの魔王城を立て直すコミカルなローグライク</p>
+    <p class="tagline">勝って、稼いで、直す：魔王城の借金返済</p>
+    <p class="desc">勇者討伐隊に荒らされた魔王城に残ったのは督促状だけ。魔族の幹部たちを呼び集めて押し寄せる討伐隊を食い止め、稼いだ金貨で借金を返しながら城を建て直そう。</p>
+    <span class="soon">リリース準備中</span>
+  </div>
+  <h2>こんなゲームです</h2>
+  <ul class="features">
+    <li class="feature"><span class="no">01</span><h3>幹部3人が交代で戦う</h3><p>3人で出撃し、前に出て戦うのは1人。かわして撃って耐えるサバイバー風バトルでいつでも交代でき、入ってきた幹部は登場技を使い、後ろの2人は待機応援で力を貸します。</p></li>
+    <li class="feature"><span class="no">02</span><h3>一緒に連れていくほど強く</h3><p>最初の枠に置いた幹部のリーダー効果はパーティ全員にかかります。同じタグをそろえるとシナジーが発動し、絆のある2人が一緒に出ると交代の瞬間に合体技が出ます。</p></li>
+    <li class="feature"><span class="no">03</span><h3>武器は4枠</h3><p>剣・弓・魔法・呪いの武器を選んで4つの枠に装備。誰が前に出ていても一緒に使え、前に出ている幹部の得意系統と武器が合うとさらに力を発揮します。</p></li>
+    <li class="feature"><span class="no">04</span><h3>壊れた部屋を直そう</h3><p>玉座の間・武器庫・応接室・訓練場・金庫・召喚陣を金貨で直して建て直します。金庫には休んでいる間も金貨がたまります。</p></li>
+  </ul>
+  <div class="note">
+    <p>会員登録なしですぐに始められ、言語は端末の設定に合わせ、ゲーム内でも変更できます。</p>
+    <p>登場人物はすべて成人です。</p>
+  </div>
+</section>
+
+<section data-lang="en" lang="en">
+  <div class="notice">
+    <span class="stamp latin" aria-hidden="true">IOU</span>
+    <p class="kicker">MyStudio</p>
+    <h1>Pay Up, Demon Lord!</h1>
+    <p class="sub">A comic roguelike about saving a debt-ridden demon castle</p>
+    <p class="tagline">Win, earn, repair: clearing the castle's debt</p>
+    <p class="desc">Hero squads raided the Demon Lord's castle and left nothing but overdue bills. Gather your demon generals, hold back the incoming squads, and use the gold you earn to pay off the debt and rebuild the castle.</p>
+    <span class="soon">Coming soon</span>
+  </div>
+  <h2>What you do</h2>
+  <ul class="features">
+    <li class="feature"><span class="no">01</span><h3>Three generals, tag-team style</h3><p>Three generals head out together and one fights up front. In survivor-style battles where you dodge, shoot and hold on, you can swap at any time: the incoming general uses an Entry skill, and the two on the bench lend a hand with Bench Cheers.</p></li>
+    <li class="feature"><span class="no">02</span><h3>Stronger together</h3><p>The general in the lead slot gives the whole party a Leader effect. Matching tags turn on a Synergy, and when two generals with a Bond go out together, they unleash a Bond Combo the moment you swap.</p></li>
+    <li class="feature"><span class="no">03</span><h3>Four weapon slots</h3><p>Choose sword, bow, magic and curse weapons to fill four slots. They fire no matter who is up front, and they hit harder when they match the specialty of the general up front.</p></li>
+    <li class="feature"><span class="no">04</span><h3>Fix up the ruined rooms</h3><p>Spend gold to restore the Throne Room, Armory, Parlor, Training Ground, Vault and Summon Circle. The Vault keeps filling with gold while you rest.</p></li>
+  </ul>
+  <div class="note">
+    <p>No sign-up needed. The language follows your device, and you can change it in the game.</p>
+    <p>All characters are adults.</p>
+  </div>
+</section>
+
+<section data-lang="zh-Hant" lang="zh-Hant">
+  <div class="notice">
+    <span class="stamp" aria-hidden="true">債</span>
+    <p class="kicker">MyStudio</p>
+    <h1>魔王快還債</h1>
+    <p class="sub">重振債台高築魔王城的搞笑肉鴿遊戲</p>
+    <p class="tagline">打贏、賺錢、修理：替魔王城還債</p>
+    <p class="desc">被勇者討伐隊洗劫的魔王城，只剩下催債單。召集魔族幹部擋下蜂擁而來的討伐隊，用賺到的金幣還債，一步步重建城堡。</p>
+    <span class="soon">即將推出</span>
+  </div>
+  <h2>遊戲特色</h2>
+  <ul class="features">
+    <li class="feature"><span class="no">01</span><h3>三名幹部輪替作戰</h3><p>三人一起出擊，由一人在前方戰鬥。在閃避、射擊、撐住的倖存者風格戰鬥中隨時可以換人，上場的幹部會使出登場技，後方兩人則以待機應援助陣。</p></li>
+    <li class="feature"><span class="no">02</span><h3>一起出戰更強</h3><p>放在第一格的幹部，其隊長效果會作用於全隊。集齊相同標籤即可觸發協同，有羈絆的兩人一起出戰時，換人的瞬間會發動羈絆合擊。</p></li>
+    <li class="feature"><span class="no">03</span><h3>四格武器</h3><p>挑選劍、弓、魔法、詛咒武器裝進四個格子。不論誰在前方都能一起使用，與前方幹部的專長系列相符時更能發揮力量。</p></li>
+    <li class="feature"><span class="no">04</span><h3>修好殘破的房間</h3><p>用金幣修理王座廳、武器庫、會客室、訓練場、金庫、召喚陣，重建城堡。休息時金庫也會累積金幣。</p></li>
+  </ul>
+  <div class="note">
+    <p>免註冊即可開始，語言跟隨裝置設定，也可在遊戲內切換。</p>
+    <p>所有角色皆為成年人。</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <nav>
+    <a class="keep" href="./" aria-current="page"><span data-lang="ko">소개</span><span data-lang="ja">紹介</span><span data-lang="en">About</span><span data-lang="zh-Hant">介紹</span></a>
+    <a class="keep" href="terms.html"><span data-lang="ko">이용약관</span><span data-lang="ja">利用規約</span><span data-lang="en">Terms of Use</span><span data-lang="zh-Hant">使用條款</span></a>
+    <a class="keep" href="privacy.html"><span data-lang="ko">개인정보처리방침</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="en">Privacy Policy</span><span data-lang="zh-Hant">隱私權政策</span></a>
+    <a class="keep" href="odds.html"><span data-lang="ko">확률 공개</span><span data-lang="ja">確率表示</span><span data-lang="en">Odds</span><span data-lang="zh-Hant">機率公開</span></a>
+  </nav>
+  <p class="copy">© 2026 MyStudio · <a href="mailto:support@mystudioapps.com">support@mystudioapps.com</a></p>
+</footer>
+<script>
+const LANGS = ['ko', 'ja', 'en', 'zh-Hant'];
+const NAMES = { ko: '마왕님, 빚 갚으세요!', ja: '魔王様、借金返して！', en: 'Pay Up, Demon Lord!', 'zh-Hant': '魔王快還債' };
+// zh-TW · zh-HK · zh-Hant · 그 밖의 zh 는 모두 zh-Hant, 없는 언어는 null
+function norm(x) {
+  if (!x) return null;
+  const s = String(x).toLowerCase().replace('_', '-');
+  if (s.startsWith('zh')) return 'zh-Hant';
+  const n = s.slice(0, 2);
+  return LANGS.includes(n) ? n : null;
+}
+function pick() {
+  const q = norm(new URLSearchParams(location.search).get('lang'));
+  if (q) return q;
+  try { const s = norm(localStorage.getItem('lang')); if (s) return s; } catch (e) {}
+  for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'])) {
+    const n = norm(l); if (n) return n;
+  }
+  return 'en';
+}
+const sel = document.getElementById('lang');
+function show(lang) {
+  document.documentElement.lang = lang;
+  document.title = NAMES[lang] + ': MyStudio';
+  document.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('on', el.dataset.lang === lang));
+  document.querySelectorAll('a.keep').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + lang; });
+  sel.value = lang;
+}
+function choose(lang) {
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  try { const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); } catch (e) {}
+  show(lang);
+}
+sel.addEventListener('change', () => choose(sel.value));
+show(pick());
+</script>
+</body>
+</html>
